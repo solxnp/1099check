@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "2026.12.31",
+  "siteUrl": "https://1099check.solxkit.com",
+  "siteName": "1099Check",
+  "lastVerified": "2026-12-31",
+  "taxYear": 2026,
+  "filingSeason": 2027,
+  "filingDeadline": "2027-02-01",
+  "statutoryDeadlineLabel": "January 31, 2027 (next business day Monday, Feb 1, 2027)",
+  "thresholds": {
+    "federalNec2026": 2000,
+    "federalNec2027InflationIndexed": 2100,
+    "legacyFederalAndNonConformingState": 600,
+    "federal1099KAmount": 20000,
+    "federal1099KTransactions": 200
+  },
+  "irsPenalties": {
+    "within30Days": 60,
+    "day31ToAug1": 130,
+    "afterAug1OrNotFiled": 340,
+    "intentionalDisregard": 690,
+    "note": "IRS assesses separate penalties for late IRS filing and late recipient copies (effectively doubling exposure if both are missed)."
+  },
+  "stateNotes": [
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "stateThreshold": 600,
+      "cfsf": true,
+      "riskLevel": "high",
+      "note": "Participates in CF/SF for federal filings, but historically enforces a $600 state threshold. Verify MA DOR rules before dropping $600-$1,999.99 payees."
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "stateThreshold": 2000,
+      "cfsf": true,
+      "riskLevel": "medium",
+      "note": "Conforms to the $2,000 federal 1099-NEC threshold for tax year 2026 (separate $600 rules apply to certain app-based 1099-K drivers)."
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "stateThreshold": 600,
+      "cfsf": false,
+      "riskLevel": "high",
+      "note": "Requires direct state filing via iWire (not CF/SF). Confirm Oregon DOR threshold conformity for sub-$2,000 contractors."
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "stateThreshold": 600,
+      "cfsf": false,
+      "riskLevel": "medium",
+      "note": "Direct state filing required when PA income tax is withheld or for certain non-resident payees; not in CF/SF for 1099-NEC."
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "stateThreshold": 600,
+      "cfsf": false,
+      "riskLevel": "medium",
+      "note": "Verify Vermont Department of Taxes conformity and direct filing rules for $600-$1,999.99 payments."
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "stateThreshold": null,
+      "cfsf": false,
+      "riskLevel": "low",
+      "note": "No state personal income tax; no separate state 1099-NEC filing required."
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "stateThreshold": null,
+      "cfsf": false,
+      "riskLevel": "low",
+      "note": "No state personal income tax; no separate state 1099-NEC filing required."
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "stateThreshold": null,
+      "cfsf": false,
+      "riskLevel": "low",
+      "note": "No state personal income tax; no separate state 1099-NEC filing required."
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "stateThreshold": null,
+      "cfsf": false,
+      "riskLevel": "low",
+      "note": "No state personal income tax; no separate state 1099-NEC filing required."
+    }
+  ],
+  "providers": {
+    "taxbandits": {
+      "id": "taxbandits",
+      "name": "TaxBandits",
+      "tagline": "Lowest graduated per-form e-file pricing + $0.35 TIN matching",
+      "billingModel": "per-form-tiered",
+      "baseAnnualFee": 0,
+      "tiers": [
+        { "upTo": 20, "rate": 2.89 },
+        { "upTo": 150, "rate": 2.29 },
+        { "upTo": 250, "rate": 1.79 },
+        { "upTo": 500, "rate": 1.29 },
+        { "upTo": 999999, "rate": 0.69 }
+      ],
+      "postalMailPerForm": 1.85,
+      "postalRushSurcharge": 0,
+      "onlineAccessPerForm": 0.50,
+      "tinMatchPerForm": 0.35,
+      "directStatePerForm": 1.49,
+      "cfsfStateIncluded": true,
+      "includesRecipientPortal": false,
+      "includesFreeCorrections": false,
+      "bestFor": "Small businesses & bookkeepers filing 1-500 forms who want the lowest standalone e-file + TIN match rate.",
+      "officialPricingUrl": "https://www.taxbandits.com/pricing/"
+    },
+    "tax1099": {
+      "id": "tax1099",
+      "name": "Tax1099 (Zenwork)",
+      "tagline": "QuickBooks & Xero integration powerhouse with free Essential tier",
+      "billingModel": "per-form-tiered",
+      "baseAnnualFee": 0,
+      "tiers": [
+        { "upTo": 20, "rate": 2.99 },
+        { "upTo": 150, "rate": 2.59 },
+        { "upTo": 250, "rate": 1.99 },
+        { "upTo": 500, "rate": 1.42 },
+        { "upTo": 999999, "rate": 0.72 }
+      ],
+      "postalMailPerForm": 1.95,
+      "postalRushSurcharge": 1.00,
+      "onlineAccessPerForm": 0,
+      "tinMatchPerForm": 1.00,
+      "directStatePerForm": 1.50,
+      "cfsfStateIncluded": true,
+      "includesRecipientPortal": true,
+      "includesFreeCorrections": false,
+      "bestFor": "QuickBooks Online, Xero, and Bill.com users who want 1-click ledger sync and W-9 e-solicitation.",
+      "officialPricingUrl": "https://www.tax1099.com/pricing"
+    },
+    "track1099": {
+      "id": "track1099",
+      "name": "Track1099 (Avalara 1099 & W-9)",
+      "tagline": "Bundled e-delivery + standard corrections included in base tier",
+      "billingModel": "per-form-tiered",
+      "baseAnnualFee": 0,
+      "tiers": [
+        { "upTo": 15, "rate": 3.10 },
+        { "upTo": 165, "rate": 2.30 },
+        { "upTo": 500, "rate": 1.30 },
+        { "upTo": 999999, "rate": 0.63 }
+      ],
+      "postalMailPerForm": 1.84,
+      "postalRushSurcharge": 1.05,
+      "onlineAccessPerForm": 0,
+      "tinMatchPerForm": 0.45,
+      "directStatePerForm": 1.49,
+      "cfsfStateIncluded": true,
+      "includesRecipientPortal": true,
+      "includesFreeCorrections": true,
+      "bestFor": "Teams wanting clean contractor e-delivery and free corrections bundled without paying per-edit fees.",
+      "officialPricingUrl": "https://www.avalara.com/us/en/products/1099-and-w-9.html"
+    },
+    "efile4biz": {
+      "id": "efile4biz",
+      "name": "eFile4Biz",
+      "tagline": "Simple pay-as-you-go e-file or bundled print-and-mail",
+      "billingModel": "per-form-bundle",
+      "baseAnnualFee": 0,
+      "efileOnlyTiers": [
+        { "upTo": 25, "rate": 3.40 },
+        { "upTo": 100, "rate": 2.95 },
+        { "upTo": 999999, "rate": 2.15 }
+      ],
+      "bundleTiers": [
+        { "upTo": 25, "rate": 5.25 },
+        { "upTo": 100, "rate": 4.65 },
+        { "upTo": 999999, "rate": 3.75 }
+      ],
+      "postalMailPerForm": 0,
+      "postalRushSurcharge": 0,
+      "onlineAccessPerForm": 0,
+      "tinMatchPerForm": 1.00,
+      "directStatePerForm": 1.50,
+      "cfsfStateIncluded": true,
+      "includesRecipientPortal": true,
+      "includesFreeCorrections": false,
+      "bestFor": "Small batches under 25 forms who prefer straightforward bundled e-file + print + mail checkout.",
+      "officialPricingUrl": "https://www.efile4biz.com/pricing"
+    },
+    "yearli": {
+      "id": "yearli",
+      "name": "Yearli Core (Greatland)",
+      "tagline": "All-in-one federal + state + USPS mail bundle (watch peak pricing)",
+      "billingModel": "per-form-allin",
+      "baseAnnualFee": 0,
+      "standardRate": 6.49,
+      "rushRate": 7.79,
+      "postalMailPerForm": 0,
+      "postalRushSurcharge": 0,
+      "onlineAccessPerForm": 0,
+      "tinMatchPerForm": 1.50,
+      "directStatePerForm": 0,
+      "cfsfStateIncluded": true,
+      "includesRecipientPortal": true,
+      "includesFreeCorrections": false,
+      "bestFor": "Non-technical owners filing 1-10 forms who want federal, state, and USPS mailing bundled in one price.",
+      "officialPricingUrl": "https://www.yearli.com/pricing"
+    },
+    "gusto": {
+      "id": "gusto",
+      "name": "Gusto Simple (Year-Round Payroll + 1099)",
+      "tagline": "Automated year-round contractor ACH payments, W-9 onboarding & free 1099 filing",
+      "billingModel": "monthly-subscription",
+      "monthlyBase": 49,
+      "monthlyPerPerson": 6,
+      "monthsModelled": 12,
+      "postalMailPerForm": 0,
+      "postalRushSurcharge": 0,
+      "onlineAccessPerForm": 0,
+      "tinMatchPerForm": 0,
+      "directStatePerForm": 0,
+      "cfsfStateIncluded": true,
+      "includesRecipientPortal": true,
+      "includesFreeCorrections": true,
+      "bestFor": "Businesses ready to stop chasing W-9s manually next year by automating contractor ACH payouts and 1099-NEC filings.",
+      "officialPricingUrl": "https://gusto.com/product/pricing"
+    }
+  }
+}

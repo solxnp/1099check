@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://1099check.solxkit.com/sitemap.xml

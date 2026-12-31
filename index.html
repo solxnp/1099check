@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1099Check — 2026/2027 Form 1099-NEC $2,000 Threshold Local CSV Auditor &amp; E-File Calculator</title>
+  <meta name="description" content="Free 100% browser-local IRS Form 1099-NEC ($2,000 threshold) CSV vendor auditor and 6-platform e-file cost calculator comparing TaxBandits, Tax1099, Track1099, eFile4Biz, Yearli, and Gusto.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="canonical" href="https://1099check.solxkit.com/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <meta property="og:title" content="1099Check — 2026/2027 Form 1099-NEC $2,000 Threshold Local CSV Auditor &amp; E-File Calculator">
+  <meta property="og:description" content="Free 100% browser-local IRS Form 1099-NEC ($2,000 threshold) CSV vendor auditor and 6-platform e-file cost calculator comparing TaxBandits, Tax1099, Track1099, eFile4Biz, Yearli, and Gusto.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://1099check.solxkit.com/">
+</head>
+<body>
+  <div class="deadline-strip">
+    IRS Tax Year 2026 Form 1099-NEC Filing Deadline: January 31, 2027 (next business day Feb 1, 2027) · New Federal Threshold: $2,000 (up from $600)
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" alt="" width="24" height="24">
+        <span>1099Check</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html#csv-auditor-root">Local CSV Auditor</a>
+        <a href="./index.html#efile-calc-root">E-File Calculator</a>
+        <a href="./guides/1099-nec-2000-threshold-2026-2027.html">$2,000 Rule Guide</a>
+        <a href="./compare/tax1099-vs-taxbandits.html">Tax1099 vs TaxBandits</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">Privacy &amp; Disclosure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">100% Browser-Local · Zero Server Uploads · Tax Year 2026 (Filed Jan 2027)</span>
+        <h1>2026/2027 Form 1099-NEC $2,000 Threshold CSV Auditor &amp; E-File Cost Calculator</h1>
+        <p class="hero-sub">
+          The federal Form 1099-NEC threshold jumped from <strong>$600 to $2,000</strong> for 2026 payments due January 31 (Feb 1, 2027). Drop your vendor payment CSV locally in browser RAM to aggregate yearly totals, strip credit card / PayPal 1099-K duplicates, flag $600 non-conforming states &amp; missing W-9s, and compare 6 IRS-authorized e-file platforms.
+        </p>
+        <div class="disclosure-bar">
+          <strong>Zero-Upload Privacy &amp; Affiliate Disclosure:</strong> Your CSV never leaves your browser tab (works offline). Not CPA tax advice. We may earn a commission on partner links at no extra cost to you; rankings sort strictly by calculated total cost.
+        </div>
+        <div class="stat-grid">
+          <div class="stat-pill">
+            <div class="label">2026 Federal 1099-NEC Floor</div>
+            <div class="value brand">$2,000</div>
+          </div>
+          <div class="stat-pill">
+            <div class="label">1099-K Third-Party Floor</div>
+            <div class="value">$20,000 + 200 txns</div>
+          </div>
+          <div class="stat-pill">
+            <div class="label">IRS / Recipient Deadline</div>
+            <div class="value danger" id="days-to-deadline">Feb 1, 2027</div>
+          </div>
+          <div class="stat-pill">
+            <div class="label">Late Penalty (Both Copies)</div>
+            <div class="value danger">$120–$680 / form</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="csv-auditor-root">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Step 1: 100% Local Vendor Payment CSV Auditor</h2>
+            <p class="section-desc">
+              Aggregates multi-payment contractors across the year, strips credit card / PayPal / Venmo / Stripe payments (1099-K), exempts C/S-Corps (except legal fees), and flags missing W-9s — completely inside browser memory.
+            </p>
+          </div>
+          <span class="privacy-badge">Zero Network Uploads · Runs Offline</span>
+        </div>
+
+        <div class="card">
+          <div class="dropzone" id="csv-dropzone">
+            <p><strong>Drop your QuickBooks, Xero, Wave, or bank vendor CSV here</strong> (headers like Vendor, Amount, Payment Method, Entity Type, State, W-9 Status)</p>
+            <label class="btn btn-primary" for="csv-file-input">Choose Local CSV File</label>
+            <input class="sr-only" id="csv-file-input" type="file" accept=".csv,text/csv">
+            <button type="button" class="btn" id="btn-load-sample">Load 12-Row Sample Business CSV</button>
+          </div>
+
+          <label for="csv-raw-text" class="sr-only">Paste vendor payment CSV text</label>
+          <textarea id="csv-raw-text" class="csv-input" placeholder="Or paste CSV rows here... Click 'Load 12-Row Sample Business CSV' to see multi-payment aggregation, 1099-K exclusion, attorney corp override, and MA $600 state alert in action."></textarea>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-run-audit">Run Local $2,000 Threshold Audit</button>
+            <button type="button" class="btn" id="btn-clear-audit">Clear</button>
+          </div>
+
+          <div id="audit-error" class="alert-box alert-danger hidden" role="alert"></div>
+          <div id="audit-notice" class="alert-box alert-amber hidden" role="status"></div>
+
+          <div id="audit-results-wrap" class="hidden">
+            <div class="stat-grid" id="audit-stats"></div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-sync-to-calc">Send Required Counts to E-File Calculator Below</button>
+              <button type="button" class="btn" id="btn-export-audit-federal">Download Federal Filing CSV (Safe RFC-4180)</button>
+              <button type="button" class="btn" id="btn-export-audit-all">Download Full Audit CSV</button>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Filter audited vendors">
+              <button type="button" class="tab-btn active" data-bucket="ALL">All Vendors</button>
+              <button type="button" class="tab-btn" data-bucket="FILE_FEDERAL">File Federal (&ge; $2,000)</button>
+              <button type="button" class="tab-btn" data-bucket="STATE_REVIEW">Check State $600 ($600–$1,999)</button>
+              <button type="button" class="tab-btn" data-bucket="EXCLUDED_CORP_OR_1099K">Excluded (1099-K / Corp)</button>
+              <button type="button" class="tab-btn" data-bucket="BELOW_THRESHOLD">No Federal Filing</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vendor &amp; Methods</th>
+                    <th>State</th>
+                    <th>Reportable 1099-NEC</th>
+                    <th>Excluded 1099-K</th>
+                    <th>W-9 Status</th>
+                    <th>Action Bucket</th>
+                    <th>Audit Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <h3>Copy-Paste W-9 Request Email (Auto-Filled for Missing W-9 Vendors)</h3>
+              <p class="section-desc">Send by January 15, 2027 to collect signed W-9s and avoid 24% IRS backup withholding or TIN mismatch penalties.</p>
+              <label for="w9-email-preview" class="sr-only">W-9 request email preview</label>
+              <textarea id="w9-email-preview" class="email-preview" readonly></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn btn-amber" id="btn-copy-w9">Copy W-9 Request Email</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="efile-calc-root">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Step 2: 6-Platform 1099-NEC E-File Cost Calculator (2027 Pricing)</h2>
+            <p class="section-desc">
+              Compare exact graduated per-form pricing across TaxBandits, Tax1099, Track1099 (Avalara), eFile4Biz, Yearli Core, and Gusto Simple — including TIN matching, USPS mailing, late-January rush surcharges, and direct non-CF/SF state fees.
+            </p>
+          </div>
+          <button type="button" class="btn" id="btn-export-quotes">Export Quote Table CSV</button>
+        </div>
+
+        <div id="calc-error-banner" class="alert-box alert-danger hidden" role="alert"></div>
+
+        <div class="card">
+          <div class="controls-grid">
+            <div class="control-field">
+              <label for="calc-form-count">1099-NEC Forms to E-File</label>
+              <input id="calc-form-count" type="number" min="0" max="50000" value="15">
+            </div>
+            <div class="control-field">
+              <label for="calc-direct-state">Direct Non-CF/SF State Filings (e.g. OR, PA)</label>
+              <input id="calc-direct-state" type="number" min="0" max="50000" value="2">
+            </div>
+            <div class="control-field">
+              <label for="calc-tin-count">IRS TIN Match Lookups Needed</label>
+              <input id="calc-tin-count" type="number" min="0" max="50000" value="5">
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="toggle-item">
+              <input id="calc-mail-toggle" type="checkbox" checked>
+              Include USPS Postal Mailing to Recipients
+            </label>
+            <label class="toggle-item">
+              <input id="calc-rush-toggle" type="checkbox">
+              Late-January Rush Window (Last 5 Days Surcharge)
+            </label>
+            <label class="toggle-item">
+              <input id="calc-portal-toggle" type="checkbox">
+              Include Online Recipient Portal Access
+            </label>
+          </div>
+
+          <div class="stat-grid" id="calc-summary-strip"></div>
+
+          <div class="chart-box" id="calc-chart-wrap"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>E-File Platform (Sorted Lowest to Highest)</th>
+                  <th>Base E-File</th>
+                  <th>USPS Mail / Portal</th>
+                  <th>Direct State + TIN</th>
+                  <th>Total Cost</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="calc-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Federal $2,000 vs State $600 Conformity Watchlist</h2>
+            <p class="section-desc">Even when a contractor is exempt federally under the 2026 $2,000 rule, check whether their state retains a $600 state floor or requires direct state filing outside CF/SF.</p>
+          </div>
+          <a class="btn btn-sm" href="./guides/state-600-threshold-conformity-2027.html">Full State Conformity Guide</a>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>2026/2027 State Floor</th>
+                  <th>CF/SF Status</th>
+                  <th>Compliance Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+    <tr>
+      <td><strong>Massachusetts (MA)</strong></td>
+      <td>$600</td>
+      <td><span class="badge badge-ok">CF/SF Participating</span></td>
+      <td class="reason-cell">Participates in CF/SF for federal filings, but historically enforces a $600 state threshold. Verify MA DOR rules before dropping $600-$1,999.99 payees.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>California (CA)</strong></td>
+      <td>$2,000</td>
+      <td><span class="badge badge-ok">CF/SF Participating</span></td>
+      <td class="reason-cell">Conforms to the $2,000 federal 1099-NEC threshold for tax year 2026 (separate $600 rules apply to certain app-based 1099-K drivers).</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Oregon (OR)</strong></td>
+      <td>$600</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">Requires direct state filing via iWire (not CF/SF). Confirm Oregon DOR threshold conformity for sub-$2,000 contractors.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Pennsylvania (PA)</strong></td>
+      <td>$600</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">Direct state filing required when PA income tax is withheld or for certain non-resident payees; not in CF/SF for 1099-NEC.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Vermont (VT)</strong></td>
+      <td>$600</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">Verify Vermont Department of Taxes conformity and direct filing rules for $600-$1,999.99 payments.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Texas (TX)</strong></td>
+      <td>No state income tax</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">No state personal income tax; no separate state 1099-NEC filing required.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Florida (FL)</strong></td>
+      <td>No state income tax</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">No state personal income tax; no separate state 1099-NEC filing required.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Washington (WA)</strong></td>
+      <td>No state income tax</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">No state personal income tax; no separate state 1099-NEC filing required.</td>
+    </tr>
+  
+    <tr>
+      <td><strong>Nevada (NV)</strong></td>
+      <td>No state income tax</td>
+      <td><span class="badge badge-state">Direct / N/A</span></td>
+      <td class="reason-cell">No state personal income tax; no separate state 1099-NEC filing required.</td>
+    </tr>
+  
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Deep-Dive 2027 Filing Guides &amp; Head-to-Head Comparisons</h2>
+        <div class="grid-3">
+          
+            <a class="guide-card" href="./guides/1099-nec-2000-threshold-2026-2027.html">
+              <span class="badge badge-file">IRS 2026/2027 Rule Update</span>
+              <h3>2026/2027 Form 1099-NEC $2,000 Threshold Explained (Up from $600)</h3>
+              <p>What changed for 2026 tax year Form 1099-NEC filings due January 31 / February 1, 2027, how the $2,000 federal rule works, and why 2027 payments shift to $2,100.</p>
+            </a>
+          
+            <a class="guide-card" href="./guides/1099-nec-vs-1099-k-avoid-double-reporting.html">
+              <span class="badge badge-file">Double-Reporting Prevention</span>
+              <h3>Form 1099-NEC vs Form 1099-K (2027): How to Avoid Double Reporting</h3>
+              <p>Do not report credit card, PayPal, Venmo, or Stripe contractor payments on Form 1099-NEC. Learn the IRS $20,000 / 200-transaction 1099-K rules and clean your CSV first.</p>
+            </a>
+          
+            <a class="guide-card" href="./guides/state-600-threshold-conformity-2027.html">
+              <span class="badge badge-file">Multi-State Conformity</span>
+              <h3>Federal $2,000 vs State $600 1099-NEC Conformity Guide (2027)</h3>
+              <p>Why some states like Massachusetts still watch $600 thresholds even when the IRS moved to $2,000, plus CF/SF free state forwarding vs direct state filing fees.</p>
+            </a>
+          
+            <a class="guide-card" href="./guides/irs-1099-late-filing-penalties-2027.html">
+              <span class="badge badge-file">Penalty Risk Breakdown</span>
+              <h3>IRS Form 1099-NEC Late Filing Penalties (2027): $60 to $690 Per Form</h3>
+              <p>See exact 2027 IRS late-filing penalty tiers ($60, $130, $340, and $690 intentional disregard), why IRS and recipient copies double your risk, and how e-filing prevents fines.</p>
+            </a>
+          
+            <a class="guide-card" href="./guides/w9-collection-tin-matching-checklist.html">
+              <span class="badge badge-file">W-9 &amp; TIN Hygiene</span>
+              <h3>Missing W-9 Checklist &amp; IRS TIN Matching Guide (2027 Filing Season)</h3>
+              <p>How to chase missing Form W-9s before January 31, 2027, avoid mandatory 24% IRS backup withholding, and compare TIN Matching fees ($0.35 vs $0.45 vs $1.00).</p>
+            </a>
+          
+          
+            <a class="guide-card" href="./compare/tax1099-vs-taxbandits.html">
+              <span class="badge badge-state">Platform Comparison</span>
+              <h3>Tax1099 vs TaxBandits (2027): Per-Form Fees, Rush Mail &amp; TIN Matching</h3>
+              <p>Side-by-side 2026/2027 pricing comparison of TaxBandits ($2.89 base, $0.35 TIN) vs Tax1099 ($2.99 base, $1.00 TIN, QuickBooks/Xero sync) at 10, 25, 100, and 300 forms.</p>
+            </a>
+          
+            <a class="guide-card" href="./compare/taxbandits-vs-track1099.html">
+              <span class="badge badge-state">Platform Comparison</span>
+              <h3>TaxBandits vs Track1099 / Avalara (2027): Base Fees vs Free Corrections</h3>
+              <p>Compare TaxBandits graduated pricing against Avalara Track1099 ($3.10 first 15 forms, bundled e-delivery and free standard corrections) for 2027 1099-NEC filings.</p>
+            </a>
+          
+            <a class="guide-card" href="./compare/efile-per-form-vs-gusto.html">
+              <span class="badge badge-state">Platform Comparison</span>
+              <h3>Per-Form 1099 E-File vs Gusto Simple (2027): When Is Year-Round Payroll Worth It?</h3>
+              <p>Compare paying ~$3-$5 per form once a year on TaxBandits/Tax1099 vs Gusto Simple ($49/mo + $6/person/mo) for automated year-round contractor ACH and W-9 onboarding.</p>
+            </a>
+          
+            <a class="guide-card" href="./compare/yearli-vs-efile4biz-vs-taxbandits.html">
+              <span class="badge badge-state">Platform Comparison</span>
+              <h3>Yearli Core vs eFile4Biz vs TaxBandits (2027): Print &amp; Mail Bundle Pricing</h3>
+              <p>Compare all-in-one print-and-mail bundles (Yearli Core $6.49-$7.79, eFile4Biz $5.25) against TaxBandits e-file + USPS mail add-on ($4.74) for 2027 1099-NEC filings.</p>
+            </a>
+          
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>1099Check</h4>
+          <p>100% browser-local IRS Form 1099-NEC ($2,000 threshold) CSV vendor auditor &amp; neutral 6-platform e-file cost calculator. Last verified: 2026-12-31.</p>
+        </div>
+        <div>
+          <h4>2027 Filing Guides</h4>
+          <ul>
+            <li><a href="./guides/1099-nec-2000-threshold-2026-2027.html">IRS 2026/2027 Rule Update</a></li>
+            <li><a href="./guides/1099-nec-vs-1099-k-avoid-double-reporting.html">Double-Reporting Prevention</a></li>
+            <li><a href="./guides/state-600-threshold-conformity-2027.html">Multi-State Conformity</a></li>
+            <li><a href="./guides/irs-1099-late-filing-penalties-2027.html">Penalty Risk Breakdown</a></li>
+            <li><a href="./guides/w9-collection-tin-matching-checklist.html">W-9 &amp; TIN Hygiene</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>E-File Comparisons</h4>
+          <ul>
+            <li><a href="./compare/tax1099-vs-taxbandits.html">Tax1099 vs TaxBandits (2027)</a></li>
+            <li><a href="./compare/taxbandits-vs-track1099.html">TaxBandits vs Track1099 / Avalara (2027)</a></li>
+            <li><a href="./compare/efile-per-form-vs-gusto.html">Per-Form 1099 E-File vs Gusto Simple (2027)</a></li>
+            <li><a href="./compare/yearli-vs-efile4biz-vs-taxbandits.html">Yearli Core vs eFile4Biz vs TaxBandits (2027)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trust &amp; Legal</h4>
+          <ul>
+            <li><a href="./methodology.html">Pricing Methodology &amp; Official Sources</a></li>
+            <li><a href="./disclosure.html">Zero-Upload Privacy &amp; Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Informational tool only — not CPA or legal advice. Verify state conformity and final filing obligations on IRS.gov and your state tax agency website. Independent 2026/2027 IRS Form 1099-NEC ($2,000 threshold) local CSV auditor and e-file cost estimator. We may earn a partner commission when you click affiliate links on this site, at no extra cost to you. Rankings are sorted strictly by calculated total filing cost based on your selected form volume and add-ons.
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./assets/js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a81bf0c6f8843b5af100f5c91f4832d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

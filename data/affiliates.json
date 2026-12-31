@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "2026.12.31",
+  "disclosureText": "Independent 2026/2027 IRS Form 1099-NEC ($2,000 threshold) local CSV auditor and e-file cost estimator. We may earn a partner commission when you click affiliate links on this site, at no extra cost to you. Rankings are sorted strictly by calculated total filing cost based on your selected form volume and add-ons.",
+  "instructionsForOwner": "Replace placeholder referral URLs below once approved in PartnerStack (Tax1099 15% 12m, Gusto) and TaxBandits Partner Program (up to 20%), then run npm run build.",
+  "links": {
+    "tax1099": {
+      "ctaLabel": "E-File with Tax1099 (From $2.99/form)",
+      "url": "https://www.tax1099.com/?ref=1099check",
+      "network": "PartnerStack — Tax1099 (15% 12m recurring on e-file transactions)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "taxbandits": {
+      "ctaLabel": "E-File with TaxBandits (From $2.89/form)",
+      "url": "https://www.taxbandits.com/?ref=1099check",
+      "network": "TaxBandits Affiliate Program (up to 20% commission)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "gusto": {
+      "ctaLabel": "Automate Next Year's W-9 & 1099s on Gusto",
+      "url": "https://gusto.com/?ref=1099check",
+      "network": "PartnerStack — Gusto Partner Program",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "track1099": {
+      "ctaLabel": "Compare Avalara Track1099",
+      "url": "https://www.avalara.com/us/en/products/1099-and-w-9.html",
+      "network": "Direct (No Affiliate)",
+      "isSponsored": false,
+      "isPlaceholder": false
+    },
+    "efile4biz": {
+      "ctaLabel": "Compare eFile4Biz",
+      "url": "https://www.efile4biz.com/pricing",
+      "network": "Direct (No Affiliate)",
+      "isSponsored": false,
+      "isPlaceholder": false
+    },
+    "yearli": {
+      "ctaLabel": "Compare Yearli Core",
+      "url": "https://www.yearli.com/pricing",
+      "network": "Direct (No Affiliate)",
+      "isSponsored": false,
+      "isPlaceholder": false
+    }
+  }
+}
